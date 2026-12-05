@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: agnes-relay
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: echo "No build required"
+    startCommand: node server.mjs
+    healthCheckPath: /healthz
+    envVars:
+      - key: AGNES_RELAY_TOKEN
+        sync: false
+      - key: AGNES_UPSTREAM
+        value: https://apihub.agnes-ai.cn/v1
+      - key: HOST
+        value: 0.0.0.0
